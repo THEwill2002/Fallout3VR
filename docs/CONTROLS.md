@@ -1,4 +1,4 @@
-# Controller controls — alpha 0.1.0-alpha.3
+# Controller controls — RC25
 
 Quest controller labels are used below. Both controllers must be awake and tracked. Controls are contextual.
 
@@ -69,3 +69,41 @@ These are diagnostic controls, not required for ordinary play. Changing them can
 Do not publish raw F8 captures: they can contain game meshes and shaders. Share only reviewed screenshots or short log excerpts without personal paths.
 
 New-user calibration and free-hand mesh pose may differ from development videos; no extracted pose data is shipped.
+
+
+
+## Alpha.6 test candidate only
+Ctrl+Alt+P toggles the native-view prologue fallback (floating screen, right stick aims the original camera, trigger fires). Launch-Prologue.cmd starts in this mode. Independent VR hand aiming is disabled only in this fallback. Toggle again for normal VR.
+
+
+RC5 test: Ctrl+Alt+O toggles right-glove native wrist compensation. Default ON; resets each session. Vault occlusion launcher withdrawn.
+
+### RC7 lockpicking
+- Right stick: position the bobby pin (reduced speed).
+- Hold A or right trigger: turn the lock; release when it resists.
+- B or Y: exit lockpicking.
+- Release A/trigger before starting; no automatic force-lock action.
+
+
+RC8: B or Y exits terminals/hacking. Lockpicking right-stick speed increased.
+
+
+RC9: B/Y sends Escape on computer screens; hacking exit is unchanged.
+
+RC9 computer screens: right stick moves the cursor; A/right trigger clicks the red exit button or another entry. Release the trigger before using it after a menu transition.
+
+
+## RC21 map and minigun
+
+- Pip-Boy: right stick moves the cursor, right trigger clicks. Left trigger holds for map dragging. A retains keyboard selection/confirmation, including the fast-travel dialog.
+- Minigun: bring the left hand to the weapon support grip and hold left grab. This exact captured weapon is now enabled by default.
+
+## Optional comparisons (retained in RC24)
+
+- Ctrl+Alt+K: toggle native engine camera following (on by default; this session only).
+- Ctrl+Shift+W: toggle the scoped water-stencil correction (on by default; this session only).
+- Ctrl+W still toggles the water-depth comparison. Do not confuse it with Ctrl+Shift+W.
+
+These controls are for diagnosis, not required setup. Menu controls and F8 are unchanged.
+
+If tracking, focus or rendering stalls, RC25 releases inputs held by the mod. Return the stick to centre and release the trigger before resuming after a forced reset.

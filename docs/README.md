@@ -1,5 +1,3 @@
 # Documentation
 
-- [Guide français](GUIDE-FR.md)
-- [Controller controls](CONTROLS.md)
-- [Public alpha release draft](RELEASE-DRAFT.md)
+[Installation](../README.md) · [Controls](CONTROLS.md) · [Known issues](KNOWN-ISSUES.md) · [Bugs connus](BUGS-CONNUS.md) · [Final release](FINAL-RELEASE.md) · [Build](../BUILD.md)

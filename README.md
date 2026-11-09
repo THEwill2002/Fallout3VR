@@ -1,98 +1,68 @@
-# Fallout3VR
+# THEwill Fallout 3 VR — final RC25
 
-**Return to the Capital Wasteland in virtual reality.**
+This is the final official release of THEwill Fallout 3 VR. I am ending development because other modders have released more developed alternatives. The mod will remain available for anyone curious to try it or study how it works. Thank you to everyone who tested it and sent reports.
 
-An experimental PC VR mod for Fallout 3, with 6DoF head tracking, tracked controllers, controller locomotion, and a desktop mirror for recording.
+The project's own source is now available under the MIT license, including the renderer hook, OpenXR scene, controller logic, launcher, build scripts and tests. Third-party licenses remain in effect. Forks are welcome; no further official updates or support are promised.
 
-**First playable alpha: v0.1.0-alpha.5 (scene 0.74 / hook 0.71). [Download the playable ZIP](https://github.com/THEwill2002/Fallout3VR/releases/tag/v0.1.0-alpha.5).**
+**UHD is confirmed working by the author.** HD remains the default. See [known issues](docs/KNOWN-ISSUES.md), [final release notes](docs/FINAL-RELEASE.md) and [controls](docs/CONTROLS.md). Ctrl+U toggles the gameplay HUD.
 
-[Guide français](docs/GUIDE-FR.md) · [Controls](docs/CONTROLS.md) · [Testing and bug reports](CONTRIBUTING.md)
+## Start
 
-## What works today
+1. Use a legally acquired Fallout 3 Steam installation. This alpha accepts only the tested 1.7.0.4 executable, SHA256 `c3f97c2255fa041a851c17cf372d69aaadd8694e2dc4230ba556001bbfbd2f3e`. Other executables are rejected without patching them.
+2. Run the ordinary game once, confirm it works, then close it. Keep any compatibility patch your installation needs. No game files or Intel graphics patch are supplied. Optional patch: [Intel HD graphics Bypass package by Bren712](https://www.nexusmods.com/fallout3/mods/17209). Follow its original instructions only if needed.
+3. Extract the **entire ZIP** to a writable folder. Do not run inside the ZIP or copy only the EXE. You can put the extracted folder beside Fallout3.exe or elsewhere.
+4. Connect your headset through Virtual Desktop or SteamVR. Wake both controllers. Keep Steam signed in.
+5. Double-click **THEwill_Fallout3_VR.exe**. The launcher detects Steam libraries, selects a runtime, waits for headset tracking, then starts **Fallout3.exe directly**. No Bethesda Start/Settings window and no F6 required.
 
-- Position and orientation tracking for the headset.
-- Tracked weapon movement and an independent left hand on supported meshes.
-- Controller movement, interaction, reloading, jumping, and pause.
-- Smooth turning, set to 90°/s by default, or snap turning.
-- Pip-Boy and menus displayed on a floating panel.
-- Controller cursor movement and map dragging.
-- A desktop mirror for capturing gameplay.
-- Three rendering profiles, including an experimental UHD profile.
+If the game cannot be detected, choose its folder once. Installation in a protected directory may require running the launcher as administrator. The launcher and binaries are not digitally signed.
 
-Tested during development on Quest 3 / RTX 4070 and Razer Blade 15 (2019) / RTX 2060. These are limited test results, not broad compatibility guarantees.
+Use **Launch-HD.cmd** or **Launch-UHD.cmd** to choose a profile for one session without editing settings.json. The EXE also accepts --hd or --uhd.
 
-## Experimental features
+## Options
 
-| Feature | Current scope |
-| --- | --- |
-| Two-handed grip | BB gun enabled by default; Ctrl+B remembers opt-in for each recognized weapon mesh. Compatibility varies. |
-| Physical melee gestures | Police baton swings trigger a native game attack. This is not full weapon-to-enemy collision simulation. |
-| Pip-Boy map zoom | Confirmed working by the development tester in build 0.64. |
-| Independent arms | Works on recognized meshes; other outfits and weapons need testing. |
-| UHD | 1536 × 1536 transport image per eye; unrestricted physical head orientation. Performance varies. |
+Edit `settings.json` while the launcher is closed:
 
-## Tested setup
+```json
+{"GamePath":"","Runtime":"Auto","Profile":"HD"}
+```
 
-- Fallout 3 on Steam, exact executable build 1.7.0.4 used by the prototype.
-- Windows PC with an NVIDIA RTX 4070.
-- Meta Quest 3 using Virtual Desktop and SteamVR/OpenXR. The SteamVR correction was confirmed by the development tester.
-- The development installation requires the Intel graphics compatibility patch. The mod preserves the existing d3d9.dll and does not distribute that patch.
+- Runtime: `Auto`, `VirtualDesktop`, or `SteamVR`. Auto prefers an already running SteamVR server, otherwise the registered supported runtime, then Virtual Desktop/SteamVR if available. It tries the next detected runtime if headset startup fails. It does not change the system's registered OpenXR runtime. A headset connection still needs to be established in the streaming app.
+- Profile: `Normal` (512 pixels per eye), `HD` (1024, default), `UHD` (2160). All three allow unrestricted physical head rotation through this launcher. These are transport image dimensions, not headset panel resolution.
+- GamePath: leave empty for detection, or use a JSON-escaped path, e.g. `D:\\SteamLibrary\\steamapps\\common\\Fallout 3`.
 
-Quest Link, other headsets and other Fallout 3 executable versions are not yet confirmed. An additional Quest 3 / Virtual Desktop / RTX 5060 Ti 8 GB tester reported visual defects; that setup is not marked fully compatible. A supported OpenXR runtime and a legally acquired copy of Fallout 3 are required.
+## Closing and recovery
 
-## Download and start
+Quit Fallout normally. The launcher closes its VR scene and restores the previous loader DLLs and the display preferences it changed (including MSAA for UHD). It refuses to overwrite a foreign dinput8.dll or externally modified loader. The graphics patch and saves are not modified. User calibration and mod settings stay in the game folder.
 
-### Optional Intel compatibility patch
+After a power loss or forced shutdown, launch Fallout3VR again with the game closed to recover the pending session. `THEwill_Fallout3_VR.exe --recover` performs recovery only. If restoration reports a conflict, keep the backup and error message; do not delete DLLs blindly.
 
-If your base game needs the Intel workaround, use the original [Intel HD graphics Bypass package by Bren712 on Nexus Mods](https://www.nexusmods.com/fallout3/mods/17209) and follow its included instructions. This is not a requirement for every PC. Confirm Fallout 3 works without VR first, and keep an existing working `d3d9.dll`. Fallout3VR preserves that file; the patch is not bundled or installed automatically.
+Session journals, backup DLLs, preserved game logs, and startup logs are under `%LOCALAPPDATA%\Fallout3VR`. Nothing is uploaded automatically. `THEwill_Fallout3_VR.exe --check` checks detection and package integrity without launching the game; `last-error.txt` records failures. Do not share raw F8 mesh/shader captures publicly.
 
-The new portable **THEwill_Fallout3_VR.exe** detects Steam libraries and Virtual Desktop/SteamVR, then launches Fallout3.exe directly in VR without the Bethesda Start/Settings window. Extract the entire release ZIP; do not copy only the EXE. HD is the default, with Normal/UHD and runtime overrides in settings.json.
+## Alpha limitations
 
-Temporary loader DLLs and display preferences are backed up and restored after closing the game; crash recovery and DLL conflict protection are included. Fixture tests, extracted-package detection checks and six native test suites pass. The development tester confirmed improved HD/UHD results and correct startup/recenter orientation in build 0.70. The developer confirmed that alpha.5 resolves the repeated SteamVR switching/freezing on the Razer RTX 2060.
+- Pip-Boy housing multipass alignment has a tested correction in RC25; remaining outfit or wrist-placement differences are possible.
+- Intermittent startup crashes were reported during launcher testing; their cause and complete resolution are not confirmed.
 
-Use **Launch-HD.cmd** or **Launch-UHD.cmd** to override the profile for one session. The EXE also accepts --hd / --uhd. Download the named playable ZIP, not GitHub’s automatic source archives.
+- Eyes are rendered on alternating game frames. SteamVR uses rotational reprojection; moving objects and physical translation are not depth-reprojected. Fast rotation can expose missing pixels at image edges.
+- Water uses a stable material reflection fallback, not true stereo planar reflections. Water, vegetation and lighting disappearances remain known issues.
+- Recognized meshes support independent hands. Clothing, hand orientation and weapons vary; a new user may need left-hand calibration. The developer's personal calibration and captured free-hand pose are deliberately not distributed.
+- Captured long-gun profiles, including the BB gun and laser rifle, support two-hand grip. Ctrl+B opts a recognized weapon in or out and remembers that mesh. This does not guarantee all two-handed weapons work.
+- Police baton swings trigger native attacks. No general collision-based melee or universal weapon support.
+- Eight-direction movement, not analog speed. No native in-game VR settings menu.
+- UHD was confirmed working in the author's subsequent test. It remains more demanding and is not guaranteed on every setup. HD remains the default.
+- Sliding NPC animations, spatial audio orientation and some outfit variants remain unresolved. The captured pistol alignment also needs a headset check.
 
-## Important limitations
+See [Controls](docs/CONTROLS.md), [French guide](docs/GUIDE-FR.md), and [third-party notices](THIRD-PARTY.md). Development and active support have ended. Existing reports remain useful to anyone maintaining a fork. Do not include saves, credentials, or full captures.
 
-- **Vault 101 prologue:** missing/displaced interior geometry and distorted right-hand rendering have been reported and reproduced by the developer. BB-gun lesson aiming can prevent progress. Full VR completion of the prologue is not yet confirmed.
-- **Vegetation:** floating bushes/foliage have been reported on an additional tester’s setup. Investigation is ongoing.
 
-- Known issue: the Pip-Boy model may be misaligned with the left wrist.
-- Intermittent startup crashes were reported; the cause and full resolution are not confirmed.
 
-- The renderer alternates eyes across frames; it does not render both eyes synchronously every frame.
-- Locomotion currently uses eight-direction keyboard input, not true analog speed.
-- Two-handed support and gesture attacks are not enabled for every weapon.
-- Tracking a controller is not finger tracking. Arm and hand appearance depends on supported game meshes.
-- There is no native VR Settings page in Fallout's menu yet.
-- Automated tests check math, input routing, and state transitions. They do not prove visual correctness or a stable headset frame rate.
 
-## Next priorities
 
-- Improve controller-only menu navigation.
-- Expand reliable weapon identification for two-handed grip and melee gestures.
-- Test more outfits, interiors, and long sessions.
-- Fix Vault 101 prologue rendering and BB-gun aiming on child arms.
-- Prepare a reproducible public source/build package if the project source is released.
 
-## Feedback
 
-Use [GitHub Issues](https://github.com/THEwill2002/Fallout3VR/issues/new/choose): choose **Bug report** for a problem or **Alpha feedback** for compatibility results and suggestions. French and English are welcome. Successful tests on other setups are useful too. See [the reporting guide](CONTRIBUTING.md).
 
-Do not upload game assets, saves, diagnostic mesh captures, or an unreviewed copy of your logs.
+## Source and builds
 
-## Project and third-party licensing
+The mod's own code is licensed under [MIT](LICENSE). See [BUILD.md](BUILD.md) to build all three profiles and the launcher from this source tree. OpenXR and MinHook retain their own licenses. No Fallout executable, extracted mesh, game shader, save or personal calibration is included.
 
-The initial candidate contains playable binaries and launcher scripts. A project source-code license has not been selected. Binary use permission and third-party notices are included in the package; no open-source status is claimed.
-
-This is an unofficial fan project, not affiliated with or endorsed by Bethesda or Meta. Fallout game files are not included.
-
-## Alpha.5 — confirmed Razer freeze fix
-
-Scene build **0.74**, hook **0.71**. The release asset retains its tested filename **Fallout3VR-v0.1.0-alpha.5-rc.2-win64.zip**.
-
-Diagnostic output now uses a bounded background writer, so slow log output cannot stall the headset frame loop. Excess messages are dropped under backpressure. Unnecessary controller-profile diagnostic queries were removed. Resolution and controller mappings are unchanged. The developer confirmed the SteamVR/Fallout switching is resolved on the Razer RTX 2060; this does not establish a specific FPS increase or universal compatibility.
-
-Includes the previous missing-drive detection, left-hand baseline, coherent image-pair and startup/recenter fixes. The current prologue and vegetation reports remain unresolved in this public build.
-
-ZIP SHA256: `c546a785c267c6c132b2cc334c5a65d4e1376e25182eae29b3dba77079b00c27`.
+[Download the final release](https://github.com/THEwill2002/Fallout3VR/releases/tag/v0.1.0-alpha.6-rc.25).

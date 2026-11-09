@@ -1,0 +1,7 @@
+LIBRARY dinput8
+EXPORTS
+ DirectInput8Create=_ProxyCreate@20
+ DllCanUnloadNow=_ProxyCanUnload@0 PRIVATE
+ DllGetClassObject=_ProxyGetClass@12 PRIVATE
+ DllRegisterServer=_ProxyRegister@0 PRIVATE
+ DllUnregisterServer=_ProxyUnregister@0 PRIVATE

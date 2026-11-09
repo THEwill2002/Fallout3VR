@@ -1,0 +1,3 @@
+LIBRARY Fallout3VR-Bootstrap
+EXPORTS
+ Fallout3VR_Start=_Start@4
